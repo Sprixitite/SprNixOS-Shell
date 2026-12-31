@@ -18,13 +18,14 @@
     let pkgs = nixpkgs.legacyPackages.${system};
     in {
         autostart  = [
-          quickshell.packages.${system}.default
+          "${lib.getExe quickshell.packages.${system}.default} -c SprNixOS_Shell"
           pkgs.hyprpaper
         ];
         deps       = [
           quickshell.packages.${system}.default
           pkgs.hyprpaper
           pkgs.hyprlauncher
+          pkgs.flameshot
         ];
         dotfiles   = {
           ".config/quickshell/SprNixOS_Shell" = ./SprNixOS_Shell;
